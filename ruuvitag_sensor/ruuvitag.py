@@ -23,7 +23,8 @@ class RuuviTag(object):
 
     @property
     def mac(self):
-        return self._mac
+        """TODO: Implement this function"""
+        pass
 
     @property
     def state(self):
