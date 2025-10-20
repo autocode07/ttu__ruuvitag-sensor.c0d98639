@@ -57,27 +57,35 @@ class UrlDecoder(object):
         pres = ((decoded[4] << 8) + decoded[5]) + 50000
         return pres / 100
 
+    def _get_temperature(self, decoded):
+        """Return temperature in celsius"""
+        # Temperature is in bytes 2-3, signed 8.8 fixed-point notation
+        # Bytes are swapped during encoding, so we need to swap them back
+        temp_raw = (decoded[3] << 8) + decoded[2]
+        # Convert from signed 16-bit to signed value
+        if temp_raw > 32767:
+            temp_raw -= 65536
+        # Convert from 8.8 fixed-point to celsius
+        return temp_raw / 256.0
+
     def decode_data(self, encoded):
-        '''
+        """
         Decode sensor data.
 
         Returns:
             dict: Sensor values
-        '''
+        """
         try:
-            identifier = None
-            if len(encoded) > 8:
-                identifier = encoded[8:]
-                encoded = encoded[:8]
-            decoded = bytearray(base64.b64decode(encoded, '-_'))
+            # Decode base64 encoded data
+            decoded = base64.b64decode(encoded)
+        
             return {
-                'temperature': self._get_temperature(decoded),
                 'humidity': self._get_humidity(decoded),
-                'pressure': self._get_pressure(decoded),
-                'identifier': identifier
+                'temperature': self._get_temperature(decoded),
+                'pressure': self._get_pressure(decoded)
             }
-        except:
-            log.exception('Encoded value: %s not valid', encoded)
+        except Exception:
+            log.exception('Value: %s not valid', encoded)
             return None
 
 
