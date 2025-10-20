@@ -28,7 +28,7 @@ class RunFlag(object):
     running = True
 
 
-class RuuviTagSensor(object):
+class RuuviTagSensor():
     """
     RuuviTag communication and data convert functionality
     """
