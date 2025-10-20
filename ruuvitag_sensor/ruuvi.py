@@ -159,11 +159,11 @@ class RuuviTagSensor(object):
             # Check that encoded data is valid RuuviTag data and it is sensor data
             # If data is not valid RuuviTag data add MAC to blacklist
             if data is not None:
+                mac_blacklist.append(ble_data[0])
+            else:
                 state = get_decoder(data_format).decode_data(data)
                 if state is not None:
                     yield (ble_data[0], state)
-            else:
-                mac_blacklist.append(ble_data[0])
 
     @staticmethod
     def _get_data_format_2and4(raw):
