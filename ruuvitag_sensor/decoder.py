@@ -41,12 +41,16 @@ class UrlDecoder(object):
     '''
 
     def _get_temperature(self, decoded):
-        '''Return temperature in celsius'''
-        temp = (decoded[2] & 127) + decoded[3] / 100
-        sign = (decoded[2] >> 7) & 1
-        if sign == 0:
-            return round(temp, 2)
-        return round(-1 * temp, 2)
+        """Return temperature in celsius"""
+        # Combine bytes 2 and 3 (swapped during encoding)
+        temp_raw = (decoded[2] << 8) + decoded[3]
+    
+        # Handle signed 16-bit value using two's complement
+        if temp_raw & 0x8000:  # Check if sign bit is set
+            temp_raw = temp_raw - 0x10000
+    
+        # Convert from 8.8 fixed-point to celsius
+        return temp_raw / 256.0
 
     def _get_humidity(self, decoded):
         '''Return humidity %'''
