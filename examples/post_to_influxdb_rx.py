@@ -11,20 +11,21 @@ client = InfluxDBClient(host="localhost", port=8086, database="tag_data")
 
 
 def write_to_influxdb(received_data):
+    """TODO: Implement this function"""
+    mac_address, data = received_data
+    
+    # Create InfluxDB point
     json_body = [
         {
-            "measurement": "ruuvitag",
+            "measurement": "sensor_data",
             "tags": {
-                "mac": received_data[0]
+                "mac": mac_address
             },
-            "fields": {
-                "temperature": received_data[1]["temperature"],
-                "humidity": received_data[1]["humidity"],
-                "pressure": received_data[1]["pressure"]
-            }
+            "fields": data
         }
     ]
-
+    
+    # Write to InfluxDB
     client.write_points(json_body)
 
 

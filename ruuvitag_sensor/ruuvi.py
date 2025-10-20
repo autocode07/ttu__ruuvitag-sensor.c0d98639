@@ -69,18 +69,21 @@ class RuuviTagSensor(object):
         Returns:
             dict: MAC and state of found sensors
         """
-
         log.info('Finding RuuviTags. Stop with Ctrl+C.')
-
+    
         datas = dict()
-
-        for new_data in RuuviTagSensor._get_ruuvitag_datas(bt_device):
-            if new_data[0] in datas:
-                continue
-            datas[new_data[0]] = new_data[1]
-            log.info(new_data[0])
-            log.info(new_data[1])
-
+        run_flag = RunFlag()
+    
+        try:
+            for new_data in RuuviTagSensor._get_ruuvitag_datas(macs=[], search_duratio_sec=None, run_flag=run_flag, bt_device=bt_device):
+                mac = new_data[0]
+                state = new_data[1]
+                datas[mac] = state
+                print('Found RuuviTag: %s - %s' % (mac, state))
+        except KeyboardInterrupt:
+            log.info('Stopping RuuviTag search')
+            run_flag.running = False
+    
         return datas
 
     @staticmethod
