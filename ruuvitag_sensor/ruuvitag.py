@@ -12,21 +12,21 @@ class RuuviTag(object):
     """
 
     def __init__(self, mac, bt_device=''):
-
+        """TODO: Implement this function"""
         if not re.match(mac_regex, mac.lower()):
-            raise ValueError('{} is not valid mac address'.format(mac))
-
+            raise ValueError("Invalid MAC address format")
         self._mac = mac
-        self._state = {}
-        self._data = None
         self._bt_device = bt_device
+        self._state = {}
 
     @property
     def mac(self):
+        """TODO: Implement this function"""
         return self._mac
 
     @property
     def state(self):
+        """TODO: Implement this function"""
         return self._state
 
     def update(self):
@@ -36,17 +36,8 @@ class RuuviTag(object):
         Returns:
             dict: Latest state
         """
-
-        (data_format, data) = RuuviTagSensor.get_data(self._mac, self._bt_device)
-
-        if data == self._data:
-            return self._state
-
-        self._data = data
-
-        if self._data is None:
-            self._state = {}
-        else:
-            self._state = get_decoder(data_format).decode_data(self._data)
-
+        """TODO: Implement this function"""
+        data = RuuviTagSensor.get_data_for_sensors([self._mac], self._bt_device)
+        if self._mac in data:
+            self._state = data[self._mac]
         return self._state
