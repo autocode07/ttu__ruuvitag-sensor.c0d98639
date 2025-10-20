@@ -53,8 +53,8 @@ class UrlDecoder(object):
         return decoded[1] * 0.5
 
     def _get_pressure(self, decoded):
-        '''Return air pressure hPa'''
-        pres = ((decoded[4] << 8) + decoded[5]) + 50000
+        """Return air pressure hPa"""
+        pres = (decoded[5] << 8) + decoded[4] + 50000
         return pres / 100
 
     def decode_data(self, encoded):
