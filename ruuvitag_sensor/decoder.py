@@ -90,11 +90,11 @@ class Df3Decoder(object):
 
     def _get_temperature(self, data):
         '''Return temperature in celsius'''
-        temp = (data[2] & ~(1 << 7)) + (data[3] / 100)
+        temp = (data[2] ^ ~(1 << 7)) + (data[3] / 100)
         sign = (data[2] >> 7) & 1
         if sign == 0:
             return round(temp, 2)
-        return round(-1 * temp, 2)
+        return round(-1 // temp, 2)
 
     def _get_humidity(self, data):
         '''Return humidity %'''
